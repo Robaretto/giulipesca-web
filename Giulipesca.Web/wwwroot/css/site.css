@@ -1,0 +1,146 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.btn-pastel-primary {
+    background-color: #cdb4db;
+    border-color: #cdb4db;
+    color: #3d2c4a;
+}
+
+    .btn-pastel-primary:hover {
+        background-color: #b89bc9;
+        border-color: #b89bc9;
+        color: #2f2238;
+    }
+
+.btn-pastel-secondary {
+    background-color: #ffc8dd;
+    border-color: #ffc8dd;
+    color: #5a2d3d;
+}
+
+    .btn-pastel-secondary:hover {
+        background-color: #f4b2cd;
+        border-color: #f4b2cd;
+        color: #4a2432;
+    }
+
+.btn-pastel-info {
+    background-color: #bde0fe;
+    border-color: #bde0fe;
+    color: #1f3b57;
+}
+
+    .btn-pastel-info:hover {
+        background-color: #a2d2ff;
+        border-color: #a2d2ff;
+        color: #183047;
+    }
+
+.btn-pastel-danger {
+    background-color: #f8c8dc;
+    border-color: #f8c8dc;
+    color: #5a2233;
+}
+
+    .btn-pastel-danger:hover {
+        background-color: #efb6cf;
+        border-color: #efb6cf;
+        color: #461b28;
+    }
+
+.btn-pastel-save {
+    background-color: #cdb4db;
+    border-color: #cdb4db;
+    color: #3d2c4a;
+}
+
+    .btn-pastel-save:hover {
+        background-color: #b89bc9;
+        border-color: #b89bc9;
+        color: #2f2238;
+    }
+
+.btn-pastel-back {
+    background-color: #bde0fe;
+    border-color: #bde0fe;
+    color: #1f3b57;
+}
+
+    .btn-pastel-back:hover {
+        background-color: #a2d2ff;
+        border-color: #a2d2ff;
+        color: #183047;
+    }
+
+.navbar .nav-link {
+    border-radius: 10px;
+    padding: 8px 14px;
+    transition: all 0.2s ease;
+}
+
+    .navbar .nav-link:hover {
+        background-color: #ffc8dd;
+        color: #5a2d3d !important;
+    }
+
+    .navbar .nav-link.active {
+        background-color: #f8c8dc;
+        color: #5a2233 !important;
+    }
+
+.logo-navbar {
+    height: 85px;
+    width: auto;
+}
+
+.navbar {
+    min-height: 95px;
+}
+
+    .navbar .nav-link {
+        border-radius: 10px;
+        padding: 8px 14px;
+        transition: all 0.2s ease;
+    }
+
+        .navbar .nav-link:hover {
+            background-color: #ffc8dd;
+            color: #5a2d3d !important;
+        }
+
+.navbar-brand:hover {
+    background-color: transparent !important;
+}
+
+.btn-pastel-info {
+    background-color: #bde0fe;
+    border-color: #bde0fe;
+    color: #1f3b57;
+}
+
+    .btn-pastel-info:hover {
+        background-color: #a2d2ff;
+        border-color: #a2d2ff;
+        color: #183047;
+    }

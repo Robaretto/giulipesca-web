@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Giulipesca.Web.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-pastel-primary">Crear</a>
+</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Odontólogo</th>
+            <th>Paciente</th>
+            <th>Tipo de trabajo</th>
+            <th>Descripción</th>
+            <th>Fecha pedido</th>
+            <th>Fecha entrega</th>
+            <th>Importe</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Odontologo?.Nombre</td>
+                <td>@item.NombrePaciente</td>
+                <td>@item.TipoTrabajo</td>
+                <td>@item.Descripcion</td>
+                <td>@item.FechaPedido.ToString("dd/MM/yyyy")</td>
+                <td>@(item.FechaEntrega.HasValue? item.FechaEntrega.Value.ToString("dd/MM/yyyy") : "")</td>
+                <td>@item.Importe.ToString("N2")</td>
+                <td>
+                    <form asp-action="CambiarEstado" method="post" class="d-flex gap-2 align-items-center">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.Id" />
+
+                        <select name="estado" class="form-select form-select-sm">
+                            <option value="Pendiente" selected="@(item.Estado == "Pendiente")">Pendiente</option>
+                            <option value="Modificación" selected="@(item.Estado == "Modificación")">Modificación</option>
+                            <option value="Entregado" selected="@(item.Estado == "Entregado")">Entregado</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-pastel-save btn-sm">Guardar</button>
+                    </form>
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-pastel-secondary btn-sm">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-pastel-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,27 @@
+﻿@model IEnumerable<Giulipesca.Web.ViewModels.CuentaCorrienteViewModel>
+
+@{
+    ViewData["Title"] = "Cuenta Corriente";
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Odontólogo</th>
+            <th>Total Pedidos</th>
+            <th>Total Pagos</th>
+            <th>Saldo Pendiente</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OdontologoNombre</td>
+                <td>@item.TotalPedidos.ToString("C")</td>
+                <td>@item.TotalPagos.ToString("C")</td>
+                <td>@item.Saldo.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

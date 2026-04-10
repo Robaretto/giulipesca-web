@@ -1,0 +1,48 @@
+﻿@model Giulipesca.Web.Models.Pago
+
+@{
+    ViewData["Title"] = "Editar pago";
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Pago</h4>
+        <hr />
+
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="OdontologoId" class="control-label"></label>
+                <select asp-for="OdontologoId" class="form-control" asp-items="ViewBag.OdontologoId">
+                    <option value="">Seleccione un odontólogo</option>
+                </select>
+                <span asp-validation-for="OdontologoId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaPago" class="control-label"></label>
+                <input asp-for="FechaPago" type="datetime-local" class="form-control" />
+                <span asp-validation-for="FechaPago" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Importe" class="control-label"></label>
+                <input asp-for="Importe" class="form-control" />
+                <span asp-validation-for="Importe" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Guardar" class="btn btn-pastel-save" />
+                <a asp-action="Index" class="btn btn-pastel-back">Volver</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

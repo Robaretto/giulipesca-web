@@ -1,0 +1,37 @@
+﻿@model Giulipesca.Web.Models.Pedido
+
+@{
+    ViewData["Title"] = "Detalle del pedido";
+}
+
+<h4>Detalle del pedido</h4>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Odontólogo</dt>
+    <dd class="col-sm-9">@Model.Odontologo?.Nombre</dd>
+
+    <dt class="col-sm-3">Paciente</dt>
+    <dd class="col-sm-9">@Model.NombrePaciente</dd>
+
+    <dt class="col-sm-3">Tipo de trabajo</dt>
+    <dd class="col-sm-9">@Model.TipoTrabajo</dd>
+
+    <dt class="col-sm-3">Descripción</dt>
+    <dd class="col-sm-9">@Model.Descripcion</dd>
+
+    <dt class="col-sm-3">Fecha pedido</dt>
+    <dd class="col-sm-9">@Model.FechaPedido.ToString("dd/MM/yyyy HH:mm")</dd>
+
+    <dt class="col-sm-3">Fecha entrega</dt>
+    <dd class="col-sm-9">@(Model.FechaEntrega.HasValue? Model.FechaEntrega.Value.ToString("dd/MM/yyyy HH:mm") : "")</dd>
+
+    <dt class="col-sm-3">Importe</dt>
+    <dd class="col-sm-9">@Model.Importe.ToString("N2")</dd>
+
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@Model.Estado</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-pastel-secondary">Editar</a>
+<a asp-action="Index" class="btn btn-pastel-back">Volver</a>
